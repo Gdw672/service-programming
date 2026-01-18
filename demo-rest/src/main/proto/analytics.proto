@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "grpc.demo";
+
+service AnalyticsService {
+  rpc CalculateMissionRating (MissionRatingRequest)
+      returns (MissionRatingResponse) {}
+}
+
+message MissionRatingRequest {
+  int64 mission_id = 1;
+}
+
+message MissionRatingResponse {
+  int64 mission_id = 1;
+  int32 score = 2;
+  string conclusion = 3;
+}
+

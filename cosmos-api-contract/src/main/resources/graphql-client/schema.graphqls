@@ -1,0 +1,58 @@
+type Astronaut {
+    id: ID!
+    firstName: String
+    lastName: String
+    rank: String
+}
+
+type Mission {
+    id: ID!
+    name: String
+    missionCode: String
+    createdAt: String
+    commander: Astronaut
+}
+
+type MissionPage {
+    content: [Mission]
+    pageNumber: Int
+    pageSize: Int
+    totalElements: Int
+    totalPages: Int
+    last: Boolean
+}
+
+type Query {
+    astronauts: [Astronaut]
+    astronautById(id: ID!): Astronaut
+
+    missions(astronautId: ID, page: Int = 0, size: Int = 10): MissionPage
+    missionById(id: ID!): Mission
+}
+
+input AstronautInput {
+    firstName: String!
+    lastName: String!
+    rank: String!
+}
+
+input MissionInput {
+    name: String!
+    missionCode: String!
+    commanderId: ID!
+}
+
+input UpdateMissionInput {
+    name: String!
+    missionCode: String!
+}
+
+type Mutation {
+    createAstronaut(input: AstronautInput!): Astronaut
+    updateAstronaut(id: ID!, input: AstronautInput!): Astronaut
+    deleteAstronaut(id: ID!): ID
+
+    createMission(input: MissionInput!): Mission
+    updateMission(id: ID!, input: UpdateMissionInput!): Mission
+    deleteMission(id: ID!): ID
+}
